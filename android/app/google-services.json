@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "49954725646",
+    "project_id": "actividad1-b0d8f",
+    "storage_bucket": "actividad1-b0d8f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49954725646:android:8810b16ed096ef2056415f",
+        "android_client_info": {
+          "package_name": "com.example.actividad_autonoma"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAqbZ6DxVeSxOOJVEpCKsCgHSjcUJWn1-U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

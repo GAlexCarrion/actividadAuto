@@ -1,20 +1,40 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MainApp());
+// Importaciones relativas (más seguras)
+import 'firebase_options.dart';
+import 'screens/leer_notas_screen.dart';
+import 'screens/login_screen.dart';
+import 'screens/registro_notas_screen.dart';
+import 'screens/registro_screen.dart';
+
+Future<void> main() async {
+  // Asegura que los widgets se inicialicen antes que Firebase
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  // Inicializa Firebase con TUS opciones (las que generamos recién)
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  
+  runApp(const AppAutonoma());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class AppAutonoma extends StatelessWidget {
+  const AppAutonoma({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+    return MaterialApp(
+      debugShowCheckedModeBanner: false, // Quita la banda roja de "Debug"
+      title: 'Mi Actividad Autónoma',
+      routes: {
+        '/login': (context) => const LoginScreen(),
+        '/registro': (context) => const RegistroScreen(),
+        '/leer': (context) => const LeerNotasScreen(),
+        '/registro-notas': (context) => const RegistroNotasScreen(),
+      },
+      home: const LoginScreen(),
     );
   }
 }

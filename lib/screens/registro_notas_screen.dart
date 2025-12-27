@@ -7,7 +7,9 @@ class RegistroNotasScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(), body: Cuerpo());
+    return Scaffold(appBar: AppBar(backgroundColor: Colors.indigo,foregroundColor: Colors.white,title: const Text("Nueva Nota"), ), 
+      body: const Cuerpo()
+    );
   }
 }
 
@@ -20,9 +22,8 @@ class Cuerpo extends StatelessWidget {
       future: obtenerUid(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator(color: Colors.indigo));
         }
-        // 2. Manejo de errores o usuario no logueado
         if (!snapshot.hasData || snapshot.data == null) {
           return const Center(
             child: Text("Lo sentimos, no has iniciado sesión"),
@@ -40,33 +41,68 @@ Widget formulario(String? idUsuario, context) {
   TextEditingController precio = TextEditingController();
 
   return Center(
-    child: Column(
-      children: [
-        Text("Registro de Notas de Gastos"),
-        TextField(
-          controller: titulo,
-          decoration: InputDecoration(label: Text("Ingrese el titulo:")),
-        ),
-        TextField(
-          controller: descripcion,
-          decoration: InputDecoration(label: Text("Ingrese la descripcion:")),
-        ),
-        TextField(
-          controller: precio,
-          decoration: InputDecoration(label: Text("Ingrese el precio:")),
-        ),
-        FilledButton.icon(
-          onPressed: () => guardarNota(
-            titulo.text,
-            descripcion.text,
-            double.parse(precio.text),
-            idUsuario,
-            context,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 25.0),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            "Registro de Notas de Gastos",
+            style: TextStyle(
+              fontSize: 22, 
+              fontWeight: FontWeight.bold, 
+              color: Colors.indigo
+            ),
           ),
-          label: Text("Guardar"),
-          icon: Icon(Icons.person_2_sharp),
-        ),
-      ],
+          const SizedBox(height: 20),
+          TextField(
+            controller: titulo,
+            decoration: InputDecoration(
+              label: const Text("Ingrese el titulo:"),
+              labelStyle: const TextStyle(color: Colors.indigo),
+              focusedBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: Colors.indigo, width: 2),
+              ),
+            ),
+          ),
+          TextField(
+            controller: descripcion,
+            decoration: InputDecoration(
+              label: const Text("Ingrese la descripcion:"),
+              labelStyle: const TextStyle(color: Colors.indigo),
+              focusedBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: Colors.indigo, width: 2),
+              ),
+            ),
+          ),
+          TextField(
+            controller: precio,
+            keyboardType: TextInputType.number, 
+            decoration: InputDecoration(
+              label: const Text("Ingrese el precio:"),
+              labelStyle: const TextStyle(color: Colors.indigo),
+              focusedBorder: const UnderlineInputBorder(
+                borderSide: BorderSide(color: Colors.indigo, width: 2),
+              ),
+            ),
+          ),
+          const SizedBox(height: 30),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.indigo,
+            ),
+            onPressed: () => guardarNota(
+              titulo.text,
+              descripcion.text,
+              double.parse(precio.text),
+              idUsuario,
+              context,
+            ),
+            label: const Text("Guardar"),
+            icon: const Icon(Icons.person_2_sharp),
+          ),
+        ],
+      ),
     ),
   );
 }
