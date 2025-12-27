@@ -8,10 +8,10 @@ class LeerNotasScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50], // Fondo suave para resaltar las notas
+      backgroundColor: Colors.grey[50], 
       appBar: AppBar(
         title: const Text("Mis Notas"),
-        backgroundColor: Colors.indigo, // Color acorde al resto
+        backgroundColor: const Color.fromARGB(255, 39, 40, 43), 
         foregroundColor: Colors.white,
         actions: [
           IconButton(
@@ -20,13 +20,13 @@ class LeerNotasScreen extends StatelessWidget {
               await FirebaseAuth.instance.signOut();
               Navigator.pushReplacementNamed(context, '/login');
             },
-            icon: const Icon(Icons.logout, color: Colors.white), // Cambiado a blanco para contrastar
+            icon: const Icon(Icons.logout, color: Colors.white), 
           ),
         ],
       ),
       body: const Contenido(),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.indigo, // Botón flotante azul
+        backgroundColor: const Color.fromARGB(255, 58, 58, 59), 
         foregroundColor: Colors.white,
         onPressed: () => Navigator.pushNamed(context, '/registro-notas'),
         child: const Icon(Icons.add),
@@ -85,7 +85,7 @@ class Contenido extends StatelessWidget {
   }
 }
 
-// --- MISMAS FUNCIONES DE LOGICA (SIN CAMBIOS) ---
+// ---  FUNCIONES DE LOGICA ---
 
 Future<String?> obtenerUid() async {
   User? user = FirebaseAuth.instance.currentUser;
@@ -125,7 +125,7 @@ Widget listaNotas(Object? data) {
         itemCount: datita.length,
         itemBuilder: (context, index) {
           final item = datita[index];
-          return Card( // Se agregó Card para que se vea más ordenado
+          return Card( //  Card para que se vea ordenado
             elevation: 2,
             margin: const EdgeInsets.symmetric(vertical: 8),
             child: ListTile(
@@ -137,7 +137,7 @@ Widget listaNotas(Object? data) {
               },
               title: Text(
                 "${item['titulo'] ?? "Sin título"}",
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.indigo),
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Color.fromARGB(255, 37, 37, 37)),
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 5),
@@ -180,7 +180,7 @@ void formularioEditar(BuildContext context, String userId, Map<dynamic, dynamic>
     context: context,
     builder: (context) {
       return AlertDialog(
-        title: const Text("Editar Nota", style: TextStyle(color: Colors.indigo, fontWeight: FontWeight.bold)),
+        title: const Text("Editar Nota", style: TextStyle(color: Color.fromARGB(255, 53, 53, 54), fontWeight: FontWeight.bold)),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -207,7 +207,7 @@ void formularioEditar(BuildContext context, String userId, Map<dynamic, dynamic>
             child: const Text("Cancelar", style: TextStyle(color: Colors.grey)),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: Colors.indigo),
+            style: FilledButton.styleFrom(backgroundColor: const Color.fromARGB(255, 49, 49, 51)),
             onPressed: () async {
               await actualizarNota(
                 userId,

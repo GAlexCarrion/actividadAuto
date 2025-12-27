@@ -7,12 +7,8 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50], // Fondo suave
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.indigo),
-      ),
+      backgroundColor: Colors.grey[50], 
+      appBar: AppBar(backgroundColor: Colors.transparent,elevation: 0,iconTheme: const IconThemeData(color: Color.fromARGB(255, 241, 193, 147)), ),
       body: formulario(context),
     );
   }
@@ -29,7 +25,7 @@ Widget formulario(BuildContext context) {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           // Icono decorativo para que coincida con Registro
-          const Icon(Icons.lock_person_rounded, size: 80, color: Colors.indigo),
+          const Icon(Icons.lock_person_rounded, size: 80, color: Color.fromARGB(255, 235, 193, 115)),
           const SizedBox(height: 20),
           const Text(
             "Bienvenido al sistema de notas de gasto",
@@ -37,7 +33,7 @@ Widget formulario(BuildContext context) {
             style: TextStyle(
               fontSize: 22, 
               fontWeight: FontWeight.bold, 
-              color: Colors.indigo
+              color: Color.fromARGB(255, 236, 189, 118)
             ),
           ),
           const SizedBox(height: 30),
@@ -49,7 +45,7 @@ Widget formulario(BuildContext context) {
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(color: Colors.indigo, width: 2),
+                borderSide: const BorderSide(color: Color.fromARGB(255, 55, 55, 56), width: 2),
               ),
             ),
           ),
@@ -63,7 +59,7 @@ Widget formulario(BuildContext context) {
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(color: Colors.indigo, width: 2),
+                borderSide: const BorderSide(color: Color.fromARGB(255, 60, 60, 61), width: 2),
               ),
             ),
           ),
@@ -73,7 +69,7 @@ Widget formulario(BuildContext context) {
             height: 50,
             child: FilledButton.icon(
               style: FilledButton.styleFrom(
-                backgroundColor: Colors.indigo,
+                backgroundColor: const Color.fromARGB(255, 58, 59, 59),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: () => loguearse(correo.text, contrasenia.text, context),
@@ -86,7 +82,7 @@ Widget formulario(BuildContext context) {
             onPressed: () => Navigator.pushNamed(context, '/registro'),
             child: const Text(
               "¿No tiene una cuenta? regístrese aquí",
-              style: TextStyle(color: Colors.indigo, fontWeight: FontWeight.w600),
+              style: TextStyle(color: Color.fromARGB(255, 46, 47, 48), fontWeight: FontWeight.w600),
             ),
           ),
         ],

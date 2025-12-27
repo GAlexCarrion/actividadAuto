@@ -7,7 +7,7 @@ class RegistroNotasScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(backgroundColor: Colors.indigo,foregroundColor: Colors.white,title: const Text("Nueva Nota"), ), 
+    return Scaffold(appBar: AppBar(backgroundColor: const Color.fromARGB(255, 63, 64, 65),foregroundColor: Colors.white,title: const Text("Nueva Nota"), ), 
       body: const Cuerpo()
     );
   }
@@ -22,7 +22,7 @@ class Cuerpo extends StatelessWidget {
       future: obtenerUid(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator(color: Colors.indigo));
+          return const Center(child: CircularProgressIndicator(color: Color.fromARGB(255, 65, 65, 66)));
         }
         if (!snapshot.hasData || snapshot.data == null) {
           return const Center(
@@ -51,7 +51,7 @@ Widget formulario(String? idUsuario, context) {
             style: TextStyle(
               fontSize: 22, 
               fontWeight: FontWeight.bold, 
-              color: Colors.indigo
+              color: const Color.fromARGB(255, 73, 74, 77)
             ),
           ),
           const SizedBox(height: 20),
@@ -59,9 +59,9 @@ Widget formulario(String? idUsuario, context) {
             controller: titulo,
             decoration: InputDecoration(
               label: const Text("Ingrese el titulo:"),
-              labelStyle: const TextStyle(color: Colors.indigo),
+              labelStyle: const TextStyle(color: Color.fromARGB(255, 57, 57, 58)),
               focusedBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.indigo, width: 2),
+                borderSide: BorderSide(color: Color.fromARGB(255, 63, 63, 65), width: 2),
               ),
             ),
           ),
@@ -69,9 +69,9 @@ Widget formulario(String? idUsuario, context) {
             controller: descripcion,
             decoration: InputDecoration(
               label: const Text("Ingrese la descripcion:"),
-              labelStyle: const TextStyle(color: Colors.indigo),
+              labelStyle: const TextStyle(color: Color.fromARGB(255, 57, 57, 58)),
               focusedBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.indigo, width: 2),
+                borderSide: BorderSide(color: Color.fromARGB(255, 45, 45, 46), width: 2),
               ),
             ),
           ),
@@ -80,16 +80,16 @@ Widget formulario(String? idUsuario, context) {
             keyboardType: TextInputType.number, 
             decoration: InputDecoration(
               label: const Text("Ingrese el precio:"),
-              labelStyle: const TextStyle(color: Colors.indigo),
+              labelStyle: const TextStyle(color: Color.fromARGB(255, 62, 62, 63)),
               focusedBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.indigo, width: 2),
+                borderSide: BorderSide(color: Color.fromARGB(255, 61, 62, 63), width: 2),
               ),
             ),
           ),
           const SizedBox(height: 30),
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: Colors.indigo,
+              backgroundColor: const Color.fromARGB(255, 59, 60, 61),
             ),
             onPressed: () => guardarNota(
               titulo.text,

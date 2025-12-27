@@ -9,16 +9,23 @@ import 'screens/registro_notas_screen.dart';
 import 'screens/registro_screen.dart';
 
 Future<void> main() async {
-  // Asegura que los widgets se inicialicen antes que Firebase
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Inicializa Firebase con TUS opciones (las que generamos recién)
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  
+
+  try {
+    // Solo inicializa si no hay ninguna app de Firebase activa
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    }
+  } catch (e) {
+    // Si ya existe o hay un error, lo ignoramos para que la app siga
+    print("Firebase ya estaba listo");
+  }
+
   runApp(const AppAutonoma());
 }
+
 
 class AppAutonoma extends StatelessWidget {
   const AppAutonoma({super.key});
@@ -26,7 +33,7 @@ class AppAutonoma extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, // Quita la banda roja de "Debug"
+      debugShowCheckedModeBanner: false, 
       title: 'Mi Actividad Autónoma',
       routes: {
         '/login': (context) => const LoginScreen(),

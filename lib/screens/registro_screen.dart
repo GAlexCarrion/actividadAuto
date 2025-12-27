@@ -7,12 +7,9 @@ class RegistroScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Se añade un color de fondo suave
+      
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-      ), 
+      appBar: AppBar(backgroundColor: const Color.fromARGB(255, 39, 40, 43),foregroundColor: Colors.white,), 
       body: formulario(context)
     );
   }
@@ -25,42 +22,42 @@ Widget formulario(BuildContext context) {
     child: Padding(
       padding: const EdgeInsets.all(20.0),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center, // Centra los elementos verticalmente
+        mainAxisAlignment: MainAxisAlignment.center, 
         children: [
           Text(
             "Registro de Usuarios",
             style: TextStyle(
               fontSize: 24, 
               fontWeight: FontWeight.bold, 
-              color: Colors.indigo // Color cambiado
+              color: const Color.fromARGB(255, 53, 53, 54) 
             ),
           ),
-          SizedBox(height: 20), // Espaciado para que no esté pegado
+          SizedBox(height: 20), 
           TextField(
             controller: correo,
             decoration: InputDecoration(
               label: Text("Ingrese su correo:"),
-              labelStyle: TextStyle(color: Colors.indigo),
+              labelStyle: TextStyle(color: const Color.fromARGB(255, 55, 55, 56)),
               focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.indigo),
+                borderSide: BorderSide(color: const Color.fromARGB(255, 52, 52, 53)),
               ),
             ),
           ),
           TextField(
             controller: contrasenia,
-            obscureText: true, // Para que no se vea la clave
+            obscureText: true, 
             decoration: InputDecoration(
               label: Text("Ingrese su contraseña:"),
-              labelStyle: TextStyle(color: Colors.indigo),
+              labelStyle: TextStyle(color: const Color.fromARGB(255, 78, 78, 80)),
               focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.indigo),
+                borderSide: BorderSide(color: const Color.fromARGB(255, 71, 72, 73)),
               ),
             ),
           ),
           SizedBox(height: 30),
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: Colors.indigo, // Color del botón cambiado
+              backgroundColor: const Color.fromARGB(255, 69, 69, 70), 
               foregroundColor: Colors.white,
             ),
             onPressed: () => registrar(correo.text, contrasenia.text, context),
@@ -71,7 +68,7 @@ Widget formulario(BuildContext context) {
             onPressed: () => Navigator.pushNamed(context, '/login'),
             child: Text(
               "¿Ya tiene una cuenta? inicie sesión aquí",
-              style: TextStyle(color: Colors.indigo), // Color del texto cambiado
+              style: TextStyle(color: const Color.fromARGB(255, 68, 69, 70)), 
             ),
           ),
         ],
